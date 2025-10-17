@@ -49,26 +49,31 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted px-4 py-8 animate-fade-in">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted px-4 py-8 animate-fade-in relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl -z-10" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-secondary/10 to-primary/10 rounded-full blur-3xl -z-10" />
+
+      <div className="w-full max-w-md space-y-6 relative z-10">
         {/* Logo and Header */}
-        <div className="text-center space-y-2">
+        <div className="text-center space-y-2 animate-slide-down">
           <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-2xl">PM</span>
+            <div className="w-20 h-20 gradient-primary rounded-3xl flex items-center justify-center shadow-2xl glow-primary transform hover:scale-110 transition-transform duration-300">
+              <span className="text-white font-bold text-3xl">PM</span>
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-foreground">Product Manager</h1>
-          <p className="text-muted-foreground">Manage your products efficiently</p>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            Product Manager
+          </h1>
+          <p className="text-muted-foreground text-lg">Manage your products efficiently</p>
         </div>
 
         {/* Login Card */}
-        <Card className="border-border/50 shadow-lg animate-slide-up">
-          <CardHeader className="space-y-2 pb-6">
+        <Card className="border-border/50 shadow-2xl animate-slide-up backdrop-blur-sm bg-card/95">
+          <CardHeader className="space-y-2 pb-6 bg-gradient-to-r from-primary/5 via-secondary/5 to-accent/5 rounded-t-lg">
             <CardTitle className="text-2xl">Welcome Back</CardTitle>
             <CardDescription>Sign in to manage your products</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-semibold text-foreground">
@@ -82,25 +87,31 @@ export default function LoginPage() {
                   onChange={handleEmailChange}
                   onBlur={() => validateEmail(email)}
                   disabled={loading}
-                  className={`h-11 transition-all ${emailError ? "border-destructive focus:ring-destructive" : "focus:ring-primary"}`}
+                  className={`h-11 transition-all border-2 ${
+                    emailError
+                      ? "border-destructive focus:ring-destructive focus:ring-2"
+                      : "border-border focus:ring-primary focus:ring-2"
+                  }`}
                 />
-                {emailError && <p className="text-sm text-destructive font-medium animate-slide-down">{emailError}</p>}
+                {emailError && (
+                  <p className="text-sm text-destructive font-medium animate-slide-down">✗ {emailError}</p>
+                )}
               </div>
 
               {error && (
-                <div className="p-4 bg-destructive/10 border border-destructive/30 rounded-lg animate-slide-down">
-                  <p className="text-sm text-destructive font-medium">{error}</p>
+                <div className="p-4 bg-gradient-to-r from-destructive/10 to-destructive/5 border-2 border-destructive/30 rounded-lg animate-slide-down">
+                  <p className="text-sm text-destructive font-medium">⚠ {error}</p>
                 </div>
               )}
 
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 font-semibold text-base transition-all hover:shadow-lg"
+                className="w-full h-11 font-semibold text-base transition-all hover:shadow-xl glow-primary gradient-primary text-white border-0"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">
-                    <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     Signing in...
                   </span>
                 ) : (
